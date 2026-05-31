@@ -1,0 +1,7 @@
+.venv/
+*.task
+face*.jpg
+sample_*
+output/
+output_demo/
+__pycache__/
