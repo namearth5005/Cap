@@ -126,6 +126,8 @@ pub struct GeneralSettingsStore {
     #[serde(default)]
     pub auto_zoom_config: cap_project::AutoZoomConfig,
     #[serde(default)]
+    pub eye_contact_config: cap_project::EyeContactConfig,
+    #[serde(default)]
     pub post_deletion_behaviour: PostDeletionBehaviour,
     #[serde(default = "default_excluded_windows")]
     pub excluded_windows: Vec<WindowExclusion>,
@@ -206,6 +208,7 @@ impl Default for GeneralSettingsStore {
             enable_native_camera_preview: default_enable_native_camera_preview(),
             auto_zoom_on_clicks: false,
             auto_zoom_config: cap_project::AutoZoomConfig::default(),
+            eye_contact_config: cap_project::EyeContactConfig::default(),
             post_deletion_behaviour: PostDeletionBehaviour::DoNothing,
             excluded_windows: default_excluded_windows(),
             delete_instant_recordings_after_upload: false,

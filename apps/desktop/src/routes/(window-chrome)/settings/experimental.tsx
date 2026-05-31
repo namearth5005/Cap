@@ -8,6 +8,7 @@ import { generalSettingsStore } from "~/store";
 import {
 	type AutoZoomConfig,
 	commands,
+	type EyeContactConfig,
 	type GeneralSettingsStore,
 } from "~/utils/tauri";
 import { ToggleSettingItem } from "./Setting";
@@ -85,8 +86,27 @@ function Inner(props: { initialStore: GeneralSettingsStore | null }) {
 				intensitySpatialScale: 0.3,
 				edgeSnapEnabled: true,
 			},
+			eyeContactConfig: {
+				enabled: false,
+				strength: 0.8,
+				model: "warp",
+			},
 		},
 	);
+
+	const handleEyeContactChange = async <K extends keyof EyeContactConfig>(
+		key: K,
+		value: EyeContactConfig[K],
+	) => {
+		setSettings("eyeContactConfig", key, value);
+		try {
+			await generalSettingsStore.set({
+				eyeContactConfig: { ...settings.eyeContactConfig, [key]: value },
+			});
+		} catch (e) {
+			console.error("Failed to persist eye-contact config:", e);
+		}
+	};
 
 	const handleConfigChange = async <K extends keyof AutoZoomConfig>(
 		key: K,
@@ -166,7 +186,26 @@ function Inner(props: { initialStore: GeneralSettingsStore | null }) {
 								);
 							}}
 						/>
+						<ToggleSettingItem
+							label="Eye contact correction"
+							description="After recording, subtly redirect your gaze toward the camera so it looks like you're making eye contact. Runs as a post-recording pass over the camera track."
+							value={!!settings.eyeContactConfig?.enabled}
+							onChange={(value) => handleEyeContactChange("enabled", value)}
+						/>
 					</div>
+					<Show when={settings.eyeContactConfig?.enabled}>
+						<div class="px-3 py-3 space-y-4">
+							<SettingSlider
+								label="Correction Strength"
+								value={settings.eyeContactConfig?.strength ?? 0.8}
+								onChange={(v) => handleEyeContactChange("strength", v)}
+								min={0.0}
+								max={1.0}
+								step={0.05}
+								format={(v) => `${Math.round(v * 100)}%`}
+							/>
+						</div>
+					</Show>
 					<Show when={settings.autoZoomOnClicks}>
 						<div class="px-3 rounded-xl border divide-y divide-gray-3 border-gray-3 bg-gray-2">
 							<ToggleSettingItem

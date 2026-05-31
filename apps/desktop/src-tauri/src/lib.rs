@@ -13,6 +13,7 @@ mod export;
 mod fake_window;
 mod flags;
 mod frame_ws;
+mod gaze_correction;
 mod general_settings;
 mod hotkeys;
 mod http_client;
@@ -3172,6 +3173,7 @@ pub async fn run(recording_logging_handle: LoggingHandle, logs_dir: PathBuf) {
             captions::check_model_exists,
             captions::delete_whisper_model,
             captions::export_captions_srt,
+            gaze_correction::apply_eye_contact_correction,
             target_select_overlay::open_target_select_overlays,
             target_select_overlay::close_target_select_overlays,
             target_select_overlay::update_camera_overlay_bounds,
@@ -3201,6 +3203,7 @@ pub async fn run(recording_logging_handle: LoggingHandle, logs_dir: PathBuf) {
             NewNotification,
             audio_meter::AudioInputLevelChange,
             captions::DownloadProgress,
+            gaze_correction::EyeContactProgress,
             recording::RecordingEvent,
             RecordingDeleted,
             target_select_overlay::TargetUnderCursor,

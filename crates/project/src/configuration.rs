@@ -536,6 +536,43 @@ impl Default for AutoZoomConfig {
     }
 }
 
+#[derive(Type, Serialize, Deserialize, Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub enum EyeContactModel {
+    #[default]
+    Warp,
+    Onnx,
+}
+
+#[derive(Type, Serialize, Deserialize, Clone, Copy, Debug)]
+#[serde(rename_all = "camelCase", default)]
+pub struct EyeContactConfig {
+    pub enabled: bool,
+    pub strength: f64,
+    pub model: EyeContactModel,
+}
+
+impl EyeContactConfig {
+    fn default_strength() -> f64 {
+        0.8
+    }
+
+    pub fn validated(mut self) -> Self {
+        self.strength = self.strength.clamp(0.0, 1.0);
+        self
+    }
+}
+
+impl Default for EyeContactConfig {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            strength: Self::default_strength(),
+            model: EyeContactModel::Warp,
+        }
+    }
+}
+
 impl CursorAnimationStyle {
     pub fn preset(self) -> Option<CursorSmoothingPreset> {
         match self {
